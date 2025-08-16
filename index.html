@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feliz 3 Meses, Mi Amor 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Handlee&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+    :root{ --safe-bottom: 160px; --wrap-max: 760px; }
+
+    body{
+      margin:0; padding:0;
+      font-family:'Handlee',cursive;
+      position:relative; overflow-x:hidden;
+      padding-bottom:var(--safe-bottom);
+      display:flex; flex-direction:column; align-items:center;
+      background:#fff6f9;
+    }
+    .wrap { width:min(92%, var(--wrap-max)); margin-inline:auto; }
+
+    /* ===== Fondo DESKTOP/TABLET: cover + fixed ===== */
+    body::before{
+      content:""; position:fixed; inset:0; z-index:-2;
+      background-image:url('fondo.png');
+      background-repeat:no-repeat;
+      background-position:center;
+      background-size:cover;
+      background-attachment:fixed;
+      filter:blur(1px);
+      opacity:.42;
+    }
+
+    /* ===== FONDO MÓVIL (como tu captura): cover, sin fixed y encuadre alto ===== */
+    @media (max-width: 600px){
+      body::before{
+        background-image:url('fondo.png');
+        background-repeat:no-repeat;
+        background-size:cover;          /* llena la pantalla */
+        background-position:center 28%; /* mueve ↑/↓ ajustando el % */
+        background-attachment:scroll;   /* mejor en móvil */
+        filter:blur(1px);
+        opacity:.48;
+      }
+      .wrap{ width:98%; }
+    }
+    @media (max-aspect-ratio: 3/4){
+      body::before{ background-position:center 22%; }
+    }
+
+    /* Brillos suaves encima del fondo */
+    body::after{
+      content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+      background:
+        radial-gradient(circle at 10% 90%, rgba(255,255,255,.06), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(255,182,193,.06), transparent 35%),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,.04), transparent 40%);
+      animation:shimmer 14s linear infinite;
+    }
+    @keyframes shimmer{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+    h1{
+      text-align:center; margin-top:32px;
+      font-size:clamp(1.8rem, 3.8vw + 1rem, 2.6rem);
+      color:#fff; text-shadow:2px 2px 8px #ff6f91;
+      animation:glow 2s infinite alternate, heartbeat 6s ease-in-out infinite;
+    }
+    @keyframes glow{from{ text-shadow:0 0 10px #ff6f91,0 0 20px #ff6f91 } to{ text-shadow:0 0 20px #ff6f91,0 0 30px #ff6f91 }}
+    @keyframes heartbeat{0%,100%{transform:scale(1)}25%{transform:scale(1.02)}50%{transform:scale(1.04)}75%{transform:scale(1.02)}}
+
+    .mensaje{
+      color:#141414; font-size:clamp(1rem,1vw + .8rem,1.2rem);
+      margin:10px auto; padding:14px; background:rgba(255,255,255,.25);
+      border-radius:15px; animation:fadeIn 2s ease-in-out; text-align:center;
+    }
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+    /* Carta */
+    .carta{
+      width:100%; max-width:420px; height:clamp(250px, 36vw, 300px);
+      margin:28px auto; perspective:1000px; position:relative;
+      filter:drop-shadow(0 10px 20px rgba(255,111,145,.25));
+      transition:transform .25s, filter .25s;
+    }
+    .carta:hover{ transform:translateY(-2px); filter:drop-shadow(0 12px 24px rgba(255,111,145,.45)); }
+    .contenido-carta{ width:100%; height:100%; position:relative; transition:transform .8s; transform-style:preserve-3d; }
+    .carta.abierta .contenido-carta{ transform:rotateY(180deg); }
+    .cara{
+      position:absolute; inset:0; backface-visibility:hidden; border-radius:15px; padding:18px;
+      box-shadow:0 8px 20px rgba(0,0,0,.2); font-size:clamp(.95rem, 1vw + .6rem, 1.05rem);
+      background:#fff; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; overflow-y:auto;
+    }
+    .frente{ background:#ffe0f0; color:#d9006c; font-weight:bold; font-size:clamp(1.05rem,1vw + .7rem,1.2rem); animation:pulseText 3.5s ease-in-out infinite; }
+    @keyframes pulseText{0%,100%{text-shadow:0 0 0 rgba(217,0,108,.2)}50%{text-shadow:0 0 12px rgba(217,0,108,.55)}}
+    .dorso{ transform:rotateY(180deg); justify-content:flex-start; }
+    .dorso p{ margin:0; line-height:1.6em; color:#333; }
+
+    /* Botones */
+    .boton{
+      display:block; width:100%; max-width:420px; margin:12px auto;
+      padding:12px 18px; font-size:clamp(1rem, .8vw + .85rem, 1.1rem);
+      background:#ff6f91; color:#fff; border:0; border-radius:12px; cursor:pointer;
+      box-shadow:0 0 10px #fff; outline:2px solid rgba(255,111,145,.25);
+      transition:transform .25s, filter .25s, background .25s;
+    }
+    .boton:hover{ background:#ff3e6c; transform:scale(1.03); filter:drop-shadow(0 0 12px rgba(255,62,108,.4)); }
+
+    .nota-final{
+      text-align:center; margin:30px auto 50px;
+      font-size:clamp(1rem, .9vw + .85rem, 1.1rem);
+      color:#141414; background:rgba(255,255,255,.2); padding:14px; border-radius:15px;
+    }
+
+    /* Partículas */
+    .corazon,.flor{
+      position:fixed; top:100%; width:20px; height:20px; transform:rotate(45deg); z-index:0; animation:flotar 10s linear infinite; will-change:transform;
+    }
+    .corazon{ background:red; }
+    .corazon::before,.corazon::after{ content:''; position:absolute; width:20px; height:20px; background:red; border-radius:50%;}
+    .corazon::before{ top:-10px; left:0 } .corazon::after{ left:-10px; top:0 }
+    .flor{ background:pink; border-radius:50%; box-shadow:0 0 10px #fff; }
+    @keyframes flotar{0%{transform:translateY(0) rotate(45deg);opacity:1}100%{transform:translateY(-120vh) rotate(45deg);opacity:0}}
+
+    /* Widgets y extras */
+    .typewriter{ text-align:center; margin:8px auto 0; padding:6px 12px; max-width:100%;
+      color:#6a0036; font-size:clamp(1rem,.7vw + .85rem,1.05rem); background:rgba(255,255,255,.35); border-radius:12px; min-height:1.6em; }
+    .widget-amor{
+      position:fixed; right:12px; bottom:12px; background:rgba(255,255,255,.95); border-radius:14px; padding:10px 12px;
+      box-shadow:0 10px 25px rgba(0,0,0,.15); backdrop-filter:blur(4px); z-index:5; font-size:.98em; line-height:1.35em; max-width:320px; transition:bottom .2s ease;
+    }
+    .widget-amor.raised{ bottom:92px; }
+    .widget-amor .tit{ font-weight:bold; color:#d9006c; margin-bottom:4px; }
+    .widget-amor .mini{ font-size:.9em; opacity:.9; }
+
+    #fxCanvas{ position:fixed; inset:0; pointer-events:none; z-index:4; }
+    .firefly{ position:fixed; width:4px; height:4px; border-radius:50%;
+      background:radial-gradient(#fff, rgba(255,255,0,.6)); box-shadow:0 0 8px rgba(255,255,120,.9);
+      animation:drift 8s linear infinite; opacity:.9; z-index:1;
+    }
+    @media (hover:hover){
+      .spark{ position:fixed; width:6px; height:6px; border-radius:50%; background:radial-gradient(#fff,transparent); pointer-events:none; opacity:.9; filter:blur(.5px); z-index:6; animation:sparkfade .8s ease-out forwards;}
+      @keyframes sparkfade{from{transform:scale(1);opacity:.9}to{transform:scale(2.2);opacity:0}}
+    }
+    @keyframes drift{0%{transform:translate(0,0);opacity:.7}50%{opacity:1}100%{transform:translate(60px,-80vh);opacity:0}}
+
+    .modal-velo{ position:fixed; inset:0; background:rgba(0,0,0,.4); display:none; align-items:center; justify-content:center; z-index:7; backdrop-filter:blur(2px); }
+    .modal{ background:#fff; border-radius:16px; max-width:min(92%,480px); padding:20px 18px; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,.25); }
+    .modal h3{ margin:0 0 8px; color:#d9006c; }
+    .modal p{ margin:0 0 14px; color:#333; }
+    .cerrar-modal,.ok-modal{ background:#ff6f91; color:#fff; border:0; padding:8px 14px; border-radius:10px; cursor:pointer; }
+
+    .to-top{ position:fixed; left:12px; bottom:16px; z-index:6; background:#ff6f91; color:#fff; border:0; border-radius:999px; padding:10px 14px; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,.2); display:none; }
+    .to-top.show{ display:block; }
+
+    /* ===== GALERÍA (verticales) ===== */
+    .galeria{ width:100%; margin:8px auto 0; display:grid; gap:10px; grid-template-columns:repeat(3,1fr); }
+    .galeria figure{ margin:0; position:relative; overflow:hidden; border-radius:14px; background:rgba(255,255,255,.5);
+      transform:perspective(600px) rotateX(0) rotateY(0); transition:transform .25s, box-shadow .25s; box-shadow:0 8px 20px rgba(0,0,0,.15);}
+    .galeria figure:hover{ transform:perspective(600px) rotateX(2deg) rotateY(-2deg) scale(1.01); box-shadow:0 12px 26px rgba(0,0,0,.2);}
+    .galeria img{
+      width:100%;
+      aspect-ratio: 3 / 4;
+      height:auto;
+      object-fit: cover;
+      object-position: center 15%;
+      display:block;
+    }
+    .galeria figcaption{ position:absolute; left:0; right:0; bottom:0; padding:6px 10px; color:#fff; font-size:.95em; background:linear-gradient(to top, rgba(0,0,0,.35), transparent); }
+
+    @media (max-width:900px){ .galeria{ grid-template-columns:repeat(2,1fr) } }
+    @media (max-width:520px){
+      :root{ --safe-bottom: 190px; }
+      .galeria{ grid-template-columns:1fr; display:flex; flex-direction:column; align-items:center; }
+      .galeria figure{ width:min(86%, 310px); }  /* un poco más pequeñas en móvil */
+      .widget-amor{ right:8px; bottom:8px; max-width:88% }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="wrap">
+
+    <h1>💖 ¡Feliz 3 Meses, Mi Amor! 💖</h1>
+
+    <div class="typewriter" id="typewriter"></div>
+
+    <div class="mensaje">
+      Hoy celebramos tres meses de amor, alegría y momentos únicos.<br>
+      ¡Eres mi razón de sonreír cada día! Gracias por tanto, amorcito mío 🌈💞
+    </div>
+
+    <div class="carta" onclick="this.classList.toggle('abierta')">
+      <div class="contenido-carta">
+        <div class="cara frente">💌 Haz click para abrir la carta</div>
+        <div class="cara dorso">
+          <p>
+  Mi Querida Arianita: <br><br>
+  Desde que llegaste a mi vida, todo es más bonito. 💫<br>
+  Hoy se cumplen 3 meses desde que comenzamos este viaje juntos, y no hay un solo día en el que no agradezca al universo por ti. 🌠<br><br>
+  
+  Gracias por tu dulzura, tu paciencia, tus locuras, y por ese amor que me hace sentir tan especial. 🥰<br>
+  Eres la persona con la que quiero compartir no solo mis días... sino mis sueños, mis logros y mi futuro. 💍<br><br>
+  
+  A tu lado todo es distinto, incluso los días difíciles se hacen más suaves con tu sonrisa. 🌈<br>
+  Eres mi refugio, mi alegría, mi motivo para ser mejor. Cada vez que pienso en ti, mi corazón se llena de paz y emoción. 💕<br><br>
+  
+  Quiero caminar de tu mano por cada etapa de la vida, celebrar tus alegrías, secar tus lágrimas, y seguir escribiendo juntos esta hermosa historia de amor. ✨<br><br>
+  
+  💕 Cuando entreno contigo, siento que cada serie y cada repetición no solo fortalecen mis músculos, sino también mi amor por ti. 
+  Eres la motivación que me levanta en los días difíciles y la razón por la que nunca me rindo. 🏋️‍♀️💖<br><br>
+  
+  🌹 Cada gota de sudor a tu lado es un recuerdo que guardo en mi corazón. Me encanta verte brillar en cada entrenamiento, 
+  porque ahí descubro tu fuerza, tu disciplina y tu belleza, tanto por dentro como por fuera. 
+  Eres mi pareja de gym, pero sobre todo, mi compañera de vida. ✨<br><br>
+  
+  Te amo con todo mi corazón. ¡Feliz 3 meses, mi vida! ❤️<br><br>
+  Siempre tuyo,<br>
+  Tu enamorado Humberto André 💌
+</p>
+
+        </div>
+      </div>
+    </div>
+
+    <button class="boton" onclick="toggleAudio()">🔊 Reproducir / Pausar música</button>
+    <button class="boton" id="btnSecreto">🔐 Mensaje secreto</button>
+
+    <!-- GALERÍA -->
+    <div class="galeria" id="galeria">
+      <figure><img src="ariana1.png" alt="Ariana 1"><figcaption>Tu sonrisa ilumina mi día</figcaption></figure>
+      <figure><img src="ariana2.png" alt="Ariana 2"><figcaption>Mi motivo favorito ✨</figcaption></figure>
+      <figure><img src="ariana3.png" alt="Ariana 3"><figcaption>Siempre tú 💖</figcaption></figure>
+    </div>
+
+    <div class="nota-final">
+      🌟 "Contigo cada momento es un capítulo inolvidable. Gracias por escribir esta hermosa historia conmigo. Te amo infinitamente." 🌟
+    </div>
+
+  </main>
+
+  <audio id="musica" autoplay loop>
+    <source src="https://dl.dropboxusercontent.com/scl/fi/yl1bf9oh8kimob7ip1282/Chayanne-Yo-te-amo-Letra-Rony-Music.mp3?rlkey=7vqiupa09gifs0i79r6u82nwv&st=vbuzycay" type="audio/mpeg">
+    Tu navegador no soporta audio HTML5.
+  </audio>
+
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Modal sorpresa (A / LOVE) -->
+  <div class="modal-velo" id="modalVelo" aria-hidden="true">
+    <div class="modal">
+      <h3>Para mi Ariana 🌹</h3>
+      <p>Cada día a tu lado es un regalo. Gracias por inspirarme a ser mejor. Eres mi hoy, mi mañana y mi siempre. 💞</p>
+      <button class="cerrar-modal" id="cerrarModal">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Clave -->
+  <div class="modal-velo" id="modalClave" aria-hidden="true">
+    <div class="modal">
+      <h3>🔐 Mensaje secreto</h3>
+      <p>Ingresa la clave para abrir nuestro mensaje especial.</p>
+      <input id="inputClave" type="password" placeholder="Escribe la clave aquí" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ffd1de;font-family:inherit;margin-bottom:10px;">
+      <div id="hint" style="font-size:.95em;opacity:.8;margin-bottom:10px;">Pista: nuestro mes y día 💘</div>
+      <button class="ok-modal" id="btnAbrirSecreto">Abrir</button>
+      <button class="cerrar-modal" id="btnCerrarClave" style="margin-left:8px;">Cerrar</button>
+    </div>
+  </div>
+
+  <div class="modal-velo" id="modalSecreto" aria-hidden="true">
+    <div class="modal">
+      <h3>Solo tú y yo 💌</h3>
+      <p id="textoSecreto">
+        No hay día que no agradezca por ti. Prometo cuidarte, apoyarte y amarte en cada etapa.  
+        Eres mi sueño bonito hecho realidad. Gracias por elegirme. 💗
+      </p>
+      <button class="cerrar-modal" id="cerrarSecreto">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Widget fijo con contadores -->
+  <div class="widget-amor" id="widgetAmor">
+    <div class="tit">⏳ Nuestro tiempo juntos</div>
+    <div class="mini" id="contadorAmor">Cargando...</div>
+    <div class="tit" style="margin-top:6px;">🎉 Próximo mesiversario</div>
+    <div class="mini" id="cuentaRegresiva">Cargando...</div>
+  </div>
+
+  <button class="to-top" id="toTop">↑ Subir</button>
+  <div id="footerSpacer" style="height:1px;"></div>
+
+  <script>
+    /* Partículas */
+    function crearElemento(tipo){
+      const el=document.createElement('div');
+      el.classList.add(tipo);
+      el.style.left=Math.random()*100+'vw';
+      el.style.animationDuration=(Math.random()*5+5)+'s';
+      el.style.animationDelay=Math.random()*3+'s';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),11000);
+    }
+    const isMobile = matchMedia('(max-width: 520px)').matches;
+    setInterval(()=>crearElemento('corazon'), isMobile? 520:360);
+    setInterval(()=>crearElemento('flor'), isMobile? 2200:1600);
+
+    function toggleAudio(){
+      const audio=document.getElementById('musica');
+      if(audio.paused) audio.play(); else audio.pause();
+    }
+
+    /* Máquina de escribir */
+    (function(){
+      const frases=[
+        "Contigo, todo es mejor. 💞",
+        "Eres mi lugar seguro y mi aventura favorita. ✨",
+        "Tu sonrisa es mi superpoder. 🌈",
+        "Te elijo hoy, mañana y siempre. 💖",
+        "Nuestro amor late al mismo ritmo. 💘"
+      ];
+      const box=document.getElementById('typewriter');
+      let f=0,i=0,borr=false;
+      function tick(){
+        const t=frases[f]; box.textContent=t.slice(0,i);
+        if(!borr){ if(i<t.length){ i++; } else { borr=true; setTimeout(tick,1200); return; } }
+        else { if(i>0){ i--; } else { borr=false; f=(f+1)%frases.length; } }
+        setTimeout(tick, borr?30:55);
+      }
+      tick();
+    })();
+
+    const FECHA_INICIO=new Date(2025,4,16);
+
+    (function loveCounter(){
+      const el=document.getElementById('contadorAmor');
+      function render(){
+        const ahora=new Date();
+        let diff=Math.max(0,ahora-FECHA_INICIO);
+        const d=Math.floor(diff/(1000*60*60*24)); diff-=d*(1000*60*60*24);
+        const h=Math.floor(diff/(1000*60*60)); diff-=h*(1000*60*60);
+        const m=Math.floor(diff/(1000*60)); diff-=m*(1000*60);
+        const s=Math.floor(diff/1000);
+        el.textContent=`${d} días, ${h} horas, ${m} min, ${s} s 💗`;
+      }
+      render(); setInterval(render,1000);
+    })();
+
+    (function nextMonthiversary(){
+      const out=document.getElementById('cuentaRegresiva');
+      function proxMes(ref){ const d=new Date(FECHA_INICIO); while(d<=ref){ d.setMonth(d.getMonth()+1);} return d; }
+      function render(){
+        const ahora=new Date(); const target=proxMes(ahora); const diff=target-ahora;
+        const d=Math.floor(diff/(1000*60*60*24));
+        const h=Math.floor((diff/(1000*60*60))%24);
+        const m=Math.floor((diff/(1000*60))%60);
+        const s=Math.floor((diff/1000)%60);
+        out.textContent=`${d}d ${h}h ${m}m ${s}s para celebrar 🎂`;
+      }
+      render(); setInterval(render,1000);
+    })();
+
+    /* Canvas efectos */
+    const fx=(function(){
+      const c=document.getElementById('fxCanvas'),ctx=c.getContext('2d'); let W,H,parts=[];
+      function resize(){ W=c.width=innerWidth; H=c.height=innerHeight; }
+      addEventListener('resize',resize); resize();
+      function heart(x,y,s,col,r){
+        ctx.save(); ctx.translate(x,y); ctx.rotate(r); ctx.scale(s,s); ctx.fillStyle=col;
+        ctx.beginPath(); ctx.moveTo(0,0);
+        ctx.bezierCurveTo(0,-3,-3,-3,-3,0); ctx.bezierCurveTo(-3,3,0,4.5,0,6);
+        ctx.bezierCurveTo(0,4.5,3,3,3,0); ctx.bezierCurveTo(3,-3,0,-3,0,0);
+        ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+      function burst(){
+        for(let i=0;i<80;i++){
+          parts.push({ x:W/2,y:H/3, vx:(Math.random()*2-1)*4, vy:Math.random()*-4-1.5, g:0.08+Math.random()*0.05,
+            s:0.9+Math.random()*1.8, r:Math.random()*Math.PI, vr:(Math.random()*0.1-0.05),
+            c:`hsl(${Math.floor(330+Math.random()*30)},90%,${60+Math.random()*20}%)`, life:120+Math.random()*60 });
+        }
+      }
+      function petalsRain(){
+        for(let i=0;i<(isMobile?16:24);i++){
+          parts.push({ x:Math.random()*W,y:-10, vx:Math.random()*1-.5, vy:Math.random()*1+.5, g:0.02,
+          s:1.2+Math.random()*1.2, r:Math.random()*Math.PI, vr:(Math.random()*0.06-0.03),
+          c:`hsl(${340+Math.random()*10},80%,${70+Math.random()*10}%)`, life:300+Math.random()*80 });
+        }
+      }
+      function loop(){
+        ctx.clearRect(0,0,W,H);
+        for(let i=parts.length-1;i>=0;i--){
+          const p=parts[i]; p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life--;
+          heart(p.x,p.y,p.s,p.c,p.r); if(p.life<=0||p.y>H+40) parts.splice(i,1);
+        }
+        requestAnimationFrame(loop);
+      } loop();
+      return {burst, petalsRain};
+    })();
+
+    document.querySelector('.carta').addEventListener('click',()=>fx.burst());
+    setInterval(()=>fx.petalsRain(),15000);
+
+    /* Luciérnagas */
+    (function(){
+      for(let i=0;i<(isMobile?14:22);i++){
+        const f=document.createElement('div'); f.className='firefly';
+        f.style.left=Math.random()*100+'vw'; f.style.top=(70+Math.random()*30)+'vh';
+        f.style.animationDuration=(6+Math.random()*6)+'s'; document.body.appendChild(f);
+        setInterval(()=>{ f.style.left=Math.random()*100+'vw'; f.style.top=(70+Math.random()*30)+'vh'; }, 6000+Math.random()*4000);
+      }
+    })();
+
+    if(matchMedia('(hover:hover)').matches){
+      document.addEventListener('mousemove',e=>{
+        const s=document.createElement('div'); s.className='spark';
+        s.style.left=(e.clientX-3)+'px'; s.style.top=(e.clientY-3)+'px';
+        document.body.appendChild(s); setTimeout(()=>s.remove(),800);
+      });
+    }
+
+    /* Easter eggs A / LOVE */
+    (function(){
+      const velo=document.getElementById('modalVelo'), cerrar=document.getElementById('cerrarModal');
+      const abrir=()=>{ velo.style.display='flex'; fx.petalsRain(); };
+      const cerrarM=()=>{ velo.style.display='none'; };
+      cerrar.addEventListener('click',cerrarM); velo.addEventListener('click',e=>{ if(e.target===velo) cerrarM(); });
+      document.addEventListener('keydown',e=>{ if((e.key||'').toLowerCase()==='a') abrir(); });
+      let buf=''; document.addEventListener('keypress',e=>{ const ch=String(e.key||'').toUpperCase(); if(!/^[A-Z]$/.test(ch)) return; buf=(buf+ch).slice(-4); if(buf==='LOVE') abrir(); });
+    })();
+
+    /* Botón subir + widget que se levanta al final */
+    (function(){
+      const btn=document.getElementById('toTop'); window.addEventListener('scroll',()=>{ if(scrollY>220) btn.classList.add('show'); else btn.classList.remove('show'); });
+      btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+      const widget=document.getElementById('widgetAmor'); const spy=document.getElementById('footerSpacer');
+      if('IntersectionObserver'in window){
+        const io=new IntersectionObserver((entries)=>{ entries.forEach(en=>{ if(en.isIntersecting) widget.classList.add('raised'); else widget.classList.remove('raised'); });},{threshold:.01});
+        io.observe(spy);
+      }
+    })();
+
+    /* Mensaje secreto */
+    const SECRET_PASS='ariana16';
+    (function(){
+      const btn=document.getElementById('btnSecreto');
+      const veloClave=document.getElementById('modalClave');
+      const input=document.getElementById('inputClave');
+      const abrir=document.getElementById('btnAbrirSecreto');
+      const cerrarClave=document.getElementById('btnCerrarClave');
+      const veloMsg=document.getElementById('modalSecreto');
+      const cerrarMsg=document.getElementById('cerrarSecreto');
+      const hint=document.getElementById('hint');
+
+      btn.addEventListener('click',()=>{ veloClave.style.display='flex'; input.value=''; setTimeout(()=>input.focus(),50); });
+      cerrarClave.addEventListener('click',()=> veloClave.style.display='none');
+      veloClave.addEventListener('click',e=>{ if(e.target===veloClave) veloClave.style.display='none'; });
+
+      function openSecret(){
+        const val=(input.value||'').trim().toLowerCase();
+        if(val===SECRET_PASS.toLowerCase()){
+          veloClave.style.display='none';
+          veloMsg.style.display='flex';
+          fx.petalsRain();
+        } else {
+          input.style.animation='shake .3s';
+          input.addEventListener('animationend',()=> input.style.animation='',{once:true});
+          hint.innerHTML='Pista: combina tu nombre y el día de nuestro inicio 💞';
+        }
+      }
+      abrir.addEventListener('click',openSecret);
+      input.addEventListener('keydown',e=>{ if(e.key==='Enter') openSecret(); });
+      cerrarMsg.addEventListener('click',()=> veloMsg.style.display='none');
+      veloMsg.addEventListener('click',e=>{ if(e.target===veloMsg) veloMsg.style.display='none'; });
+
+      const st=document.createElement('style');
+      st.textContent='@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}';
+      document.head.appendChild(st);
+    })();
+  </script>
+</body>
+</html>
